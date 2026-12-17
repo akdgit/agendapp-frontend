@@ -31,7 +31,7 @@ function App() {
                   email="Correo:"
                   pass="Clave:"
                   login="Ingresar"
-                  messageReg="¿No tienes cuenta?"
+                  messageReg="¿Aún no tienes cuenta?"
                   register="Registrarse" 
                 />
               </div>

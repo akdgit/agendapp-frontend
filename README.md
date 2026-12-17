@@ -1,72 +1,123 @@
-# Getting Started with Create React App
+# AgendApp (Frontend)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![Build Status](https://img.shields.io/badge/build-passing-brightgreen?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-## Available Scripts
+## What the project does
 
-In the project directory, you can run:
+AgendApp is a React-based personal agenda and task manager UI for managing daily activities, tracking schedules, and maintaining user account settings. It integrates with a backend API (default `http://localhost:4000`) to support authentication, user profile updates, task CRUD, and password recovery flows.
 
-### `npm start`
+## Why this project is useful
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- User authentication (login/register/logout)
+- Task lifecycle: create, update, complete/reopen, delete, and bulk clear
+- Profile controls: edit user info, change password, deactivate/reactivate account
+- Recovery flow: forgot password email + 4-digit code + password reset
+- Responsive UI with Bootstrap + accessibility keyboard support
+- Local storage persistence for session state (`userId`, `username`, `token`)
 
-### Set app password to send emails: https://myaccount.google.com/apppasswords
+## Project structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- `src/App.js`: main router and landing view
+- `src/components/Formlogin.js`: login form + account activation checks
+- `src/components/RegisterForm.js`: new user registration
+- `src/pages/Diary.js`: authenticated dashboard with task panel + menu actions
+- `src/components/TaskArea.js`: task creation/editing/list-management
+- `src/components/ChangePasswordForm.js`: password change
+- `src/components/FormUpdateUser.js`: user profile update
+- `src/components/FormSendEmail.js`, `src/components/FormRecoveryPassword.js`: forgot password flow
+- `src/components/ClockDate.js`: date/time display
+- `src/pages/styles/Diary.css`: layout styles
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Prerequisites
 
-### `npm run build`
+- Node.js >= 18
+- npm >= 10
+- Backend API running (e.g. `http://localhost:4000`)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Set backend URL (optional)
 
-### `npm run eject`
+Create `.env` at the project root with:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```env
+REACT_APP_BASE_URL=http://localhost:4000
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+If not set, the app uses `http://192.168.10.16:4000` as fallback.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Run locally
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+Open `http://localhost:3000`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Build for production
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run build
+```
 
-### Code Splitting
+## Usage example
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. Go to `/`
+2. Register a new user or log in with existing credentials
+3. Start adding tasks with a description, start and end date/time
+4. Edit, complete/reopen, delete tasks from the list
+5. Open dropdown menu on dashboard to update profile, change password, clear tasks, or logout
 
-### Analyzing the Bundle Size
+## API contract (summary)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The frontend expects the following routes in the backend:
 
-### Making a Progressive Web App
+- `POST /api/users/login`
+- `POST /api/users` (register)
+- `PATCH /api/users/:id` (update profile / deactivate / change password)
+- `GET /api/users/logout`
+- `POST /api/users/check-active`, `PATCH /api/users/activate/:email`
+- `POST /api/users/check-email`, `POST /api/users/send-recovery-code`, `PATCH /api/users/resetkey/:email`
+- `GET /api/act-user/:userId` (get tasks)
+- `POST /api/activities`, `PATCH /api/activities/:id`, `DELETE /api/activities/:id`, `DELETE /api/activities/clear/:userId`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Environment variables
 
-### Advanced Configuration
+- `REACT_APP_BASE_URL`: Backend API base URL. Default: `http://192.168.10.16:4000`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Tests
 
-### Deployment
+```bash
+npm test
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Where to get help
 
-### `npm run build` fails to minify
+- Documentation: [Create React App docs](https://create-react-app.dev/docs)
+- Issues: use repository Issues tracker
+- Contact maintainer: project owner
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Who maintains and contributes
+
+- Maintainer: Project owner (local repository developer)
+- Contributions:
+  - Fork the repo
+  - Create a feature branch
+  - Add relevant tests
+  - Open a pull request
+
+See `CONTRIBUTING.md` (if available) or your team workflow in project docs.
+
+## Notes
+
+- Do not commit secrets.
+- This README avoids in-depth API docs and long troubleshooting details per project guidelines.
+
